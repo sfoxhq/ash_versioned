@@ -124,7 +124,8 @@ defmodule AshVersioned.MixProject do
       {:quokka, "~> 2.6", only: [:dev, :test], runtime: false},
       {:sfox_credo, "~> 0.2", only: [:dev, :test], runtime: false},
       {:sobelow, ">= 0.0.0", only: [:dev, :test], runtime: false},
-      {:sourceror, "~> 1.8", only: [:dev, :test]}
+      {:sourceror, "~> 1.8", only: [:dev, :test]},
+      {:usage_rules, "~> 1.3", only: [:dev, :test]}
     ]
   end
 
