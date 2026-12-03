@@ -2,6 +2,8 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
+# Spark DSL definitions use module attributes defined before the `use` block.
+#
 # quokka:skip-module-directives
 # credo:disable-for-this-file Credo.Check.Readability.StrictModuleLayout
 defmodule AshVersioned.Resource do

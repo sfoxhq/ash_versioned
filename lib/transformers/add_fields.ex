@@ -51,6 +51,8 @@ defmodule AshVersioned.Transformers.AddFields do
     identity_field = identity.name
     latest_field = latest.name
 
+    # Transformers are run at compile time.
+    #
     # credo:disable-for-lines:2 Credo.Check.Warning.UnsafeToAtom
     current_identity_field = :"current_#{identity_field}"
     full_history_identity_field = :"full_history_#{identity_field}"
@@ -210,6 +212,8 @@ defmodule AshVersioned.Transformers.AddFields do
 
   # sobelow_skip ["DOS.BinToAtom"]
   defp add_actor_field(dsl, %BelongsToActor{} = actor) do
+    # Transformers are run at compile time.
+    #
     # credo:disable-for-next-line Credo.Check.Warning.UnsafeToAtom
     attribute_name = :"#{actor.name}_id"
 

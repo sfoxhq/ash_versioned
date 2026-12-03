@@ -113,13 +113,14 @@ defmodule AshVersioned.MixProject do
       {:ash_archival, "~> 2.0", optional: true},
       {:ash_postgres, "~> 2.0"},
       {:castore, "~> 1.0", optional: true},
-      {:credo, "~> 1.0", only: [:dev, :test], runtime: false},
+      {:credo, "~> 1.7", runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
       {:excoveralls, "~> 0.18", only: [:test]},
       {:ex_doc, "~> 0.29", only: [:dev, :test], runtime: false},
       {:igniter, "~> 0.5", only: [:dev, :test]},
       {:picosat_elixir, "~> 0.2", only: [:dev, :test]},
       {:quokka, "~> 2.6", only: [:dev, :test], runtime: false},
+      {:sfox_credo, "~> 0.2", only: [:dev, :test], runtime: false},
       {:sobelow, ">= 0.0.0", only: [:dev, :test], runtime: false},
       {:sourceror, "~> 1.8", only: [:dev, :test]}
     ]
