@@ -985,7 +985,9 @@ defmodule AshVersioned.ExtensionTest do
     test "a plain, non-Ash struct actor fails clearly instead of crashing on Spark.extensions/1" do
       assert {:error, error} =
                Widget
-               |> Ash.Changeset.for_create(:create, %{status: "new"}, actor: %PlainStructActor{id: "cron"})
+               |> Ash.Changeset.for_create(:create, %{status: "new"},
+                 actor: %PlainStructActor{id: "cron"}
+               )
                |> Ash.create(actor: %PlainStructActor{id: "cron"})
 
       assert %Invalid{errors: [%InvalidAttribute{field: :created_by}]} = error
@@ -1691,12 +1693,16 @@ defmodule AshVersioned.ExtensionTest do
 
       tenant_a =
         TenantWidget
-        |> Ash.Changeset.for_create(:create, %{status: "a", resource_id: shared_id}, tenant: "tenant-a")
+        |> Ash.Changeset.for_create(:create, %{status: "a", resource_id: shared_id},
+          tenant: "tenant-a"
+        )
         |> Ash.create!()
 
       tenant_b =
         TenantWidget
-        |> Ash.Changeset.for_create(:create, %{status: "b", resource_id: shared_id}, tenant: "tenant-b")
+        |> Ash.Changeset.for_create(:create, %{status: "b", resource_id: shared_id},
+          tenant: "tenant-b"
+        )
         |> Ash.create!()
 
       assert tenant_a.resource_id == shared_id
@@ -1708,11 +1714,15 @@ defmodule AshVersioned.ExtensionTest do
       shared_id = Ash.UUIDv7.generate()
 
       TenantWidget
-      |> Ash.Changeset.for_create(:create, %{status: "a", resource_id: shared_id}, tenant: "tenant-a")
+      |> Ash.Changeset.for_create(:create, %{status: "a", resource_id: shared_id},
+        tenant: "tenant-a"
+      )
       |> Ash.create!()
 
       TenantWidget
-      |> Ash.Changeset.for_create(:create, %{status: "b", resource_id: shared_id}, tenant: "tenant-b")
+      |> Ash.Changeset.for_create(:create, %{status: "b", resource_id: shared_id},
+        tenant: "tenant-b"
+      )
       |> Ash.create!()
 
       assert [only] = Ash.read!(TenantWidget, tenant: "tenant-a")
@@ -1724,11 +1734,15 @@ defmodule AshVersioned.ExtensionTest do
 
       tenant_a =
         TenantWidget
-        |> Ash.Changeset.for_create(:create, %{status: "a", resource_id: shared_id}, tenant: "tenant-a")
+        |> Ash.Changeset.for_create(:create, %{status: "a", resource_id: shared_id},
+          tenant: "tenant-a"
+        )
         |> Ash.create!()
 
       TenantWidget
-      |> Ash.Changeset.for_create(:create, %{status: "b", resource_id: shared_id}, tenant: "tenant-b")
+      |> Ash.Changeset.for_create(:create, %{status: "b", resource_id: shared_id},
+        tenant: "tenant-b"
+      )
       |> Ash.create!()
 
       incremented =
@@ -1777,7 +1791,9 @@ defmodule AshVersioned.ExtensionTest do
       # Once "original" is superseded (widget's current latest row now holds "changed"),
       # no current row holds "original" any more.
       widget
-      |> Ash.Changeset.for_update(:increment, %{status: "a2", external_ref: "changed"}, tenant: "tenant-a")
+      |> Ash.Changeset.for_update(:increment, %{status: "a2", external_ref: "changed"},
+        tenant: "tenant-a"
+      )
       |> Ash.update!(tenant: "tenant-a")
 
       assert {:ok, _} =
@@ -1883,7 +1899,8 @@ defmodule AshVersioned.ExtensionTest do
             identities do
               # The `where:` clause already scopes this to latest; also listing
               # `latest_version` as a key column adds nothing and should still be rejected.
-              identity :unique_legacy_code, [:legacy_code, :latest_version], where: expr(latest_version == true)
+              identity :unique_legacy_code, [:legacy_code, :latest_version],
+                where: expr(latest_version == true)
             end
           end
         end

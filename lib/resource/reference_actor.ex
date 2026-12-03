@@ -28,7 +28,8 @@ defmodule AshVersioned.Resource.ReferenceActor do
         }
 
   defimpl AshVersioned.ActorValue do
-    def actor_value(%@for{transform: {m, f, a}}, actor) when is_atom(m) and is_atom(f) and is_list(a) do
+    def actor_value(%@for{transform: {m, f, a}}, actor)
+        when is_atom(m) and is_atom(f) and is_list(a) do
       apply(m, f, [actor | a])
     end
 

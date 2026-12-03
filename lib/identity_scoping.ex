@@ -61,7 +61,7 @@ defmodule AshVersioned.IdentityScoping do
 
   defp ref?({:_ref, _meta, field}, field), do: true
 
-  # These implementations are difficult to cover as they result in build time errors.
+  # This resolves at compile time.
   #
   # coveralls-ignore-start
   defp ref?(%Ref{attribute: field, relationship_path: []}, field), do: true

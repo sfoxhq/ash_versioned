@@ -151,12 +151,17 @@ defmodule AshVersioned.Transformers.WireActions do
 
   defp maybe_generate_archive_read_action(dsl, nil, _identity_field), do: dsl
 
-  # coveralls-ignore-next-line # Exercised at compile time
-  defp maybe_generate_archive_read_action(dsl, %Archive{read_action: false}, _identity_field), do: dsl
+  # This resolves at compile time.
+  #
+  # coveralls-ignore-next-line
+  defp maybe_generate_archive_read_action(dsl, %Archive{read_action: false}, _identity_field),
+    do: dsl
 
   defp maybe_generate_archive_read_action(dsl, %Archive{read_action: action_name}, identity_field) do
     if action_named?(dsl, action_name) do
-      # coveralls-ignore-next-line # Exercised at compile time
+      # This resolves at compile time.
+      #
+      # coveralls-ignore-next-line
       dsl
     else
       read_action =
@@ -172,10 +177,15 @@ defmodule AshVersioned.Transformers.WireActions do
 
   defp maybe_generate_unarchive_action(dsl, nil), do: dsl
 
-  # coveralls-ignore-next-line # Exercised at compile time
+  # This resolves at compile time.
+  #
+  # coveralls-ignore-next-line
   defp maybe_generate_unarchive_action(dsl, %Archive{unarchive: false}), do: dsl
 
-  defp maybe_generate_unarchive_action(dsl, %Archive{unarchive: action_name, attribute: archived_field}) do
+  defp maybe_generate_unarchive_action(dsl, %Archive{
+         unarchive: action_name,
+         attribute: archived_field
+       }) do
     if action_named?(dsl, action_name) do
       dsl
     else
@@ -195,16 +205,21 @@ defmodule AshVersioned.Transformers.WireActions do
     end
   end
 
-  defp action_named?(dsl, name), do: Enum.any?(Transformer.get_entities(dsl, [:actions]), &(&1.name == name))
+  defp action_named?(dsl, name),
+    do: Enum.any?(Transformer.get_entities(dsl, [:actions]), &(&1.name == name))
 
   defp maybe_generate_default_destroy_action(dsl, nil), do: dsl
 
-  # coveralls-ignore-next-line # Exercised at compile time
+  # This resolves at compile time.
+  #
+  # coveralls-ignore-next-line
   defp maybe_generate_default_destroy_action(dsl, %Archive{action: false}), do: dsl
 
   defp maybe_generate_default_destroy_action(dsl, %Archive{action: action_name}) do
     if Enum.any?(Transformer.get_entities(dsl, [:actions]), &(&1.type == :destroy)) do
-      # coveralls-ignore-next-line # Exercised at compile time
+      # This resolves at compile time.
+      #
+      # coveralls-ignore-next-line
       dsl
     else
       destroy_action = Transformer.build_entity!(Dsl, [:actions], :destroy, name: action_name)
@@ -258,15 +273,21 @@ defmodule AshVersioned.Transformers.WireActions do
 
     actor_changes =
       Enum.map(actors, fn actor ->
+        # This resolves at compile time.
+        #
         # coveralls-ignore-next-line
-        Transformer.build_entity!(Dsl, [:actions, :create], :change, change: {ActorAttribution, actor_config: actor})
+        Transformer.build_entity!(Dsl, [:actions, :create], :change,
+          change: {ActorAttribution, actor_config: actor}
+        )
       end)
 
     Enum.reduce(create_actions, dsl, fn create_action, dsl ->
       accept =
         if identity_origin == :accepted do
+          # This resolves at compile time.
+          #
           # coveralls-ignore-next-line
-          Enum.uniq((create_action.accept || []) ++ [identity_field])
+          Enum.uniq([identity_field | create_action.accept || []])
         else
           create_action.accept
         end

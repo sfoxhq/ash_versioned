@@ -64,7 +64,9 @@ defmodule Mix.Tasks.PublishCheck do
 
     notes = section!(lines, version)
 
-    if file = opts[:notes_file], do: File.write!(file, notes)
+    if file = opts[:notes_file] do
+      File.write!(file, notes)
+    end
 
     Mix.shell().info("Release #{version} OK")
   end
@@ -85,7 +87,8 @@ defmodule Mix.Tasks.PublishCheck do
     version
   end
 
-  defp check_planned!([], _mix_version), do: Mix.raise("No release (## vX.Y.Z) found in CHANGELOG.md")
+  defp check_planned!([], _mix_version),
+    do: Mix.raise("No release (## vX.Y.Z) found in CHANGELOG.md")
 
   defp release_versions!(lines) do
     today = Date.utc_today()
@@ -95,7 +98,9 @@ defmodule Mix.Tasks.PublishCheck do
     problems = for {heading, {:error, reason}} <- parsed, do: "\"## #{heading}\": #{reason}"
 
     if problems != [] do
-      Mix.raise("Not ready: CHANGELOG.md has invalid headings:\n  " <> Enum.join(problems, "\n  "))
+      Mix.raise(
+        "Not ready: CHANGELOG.md has invalid headings:\n  " <> Enum.join(problems, "\n  ")
+      )
     end
 
     for {_heading, {:ok, version}} <- parsed, do: version
@@ -110,9 +115,11 @@ defmodule Mix.Tasks.PublishCheck do
         check_date(version, date, today)
 
       nil ->
-        if semver?(heading),
-          do: {:error, "malformed version heading (expected \"## vX.Y.Z / YYYY-MM-DD\")"},
-          else: pending()
+        if semver?(heading) do
+          {:error, "malformed version heading (expected \"## vX.Y.Z / YYYY-MM-DD\")"}
+        else
+          pending()
+        end
     end
   end
 

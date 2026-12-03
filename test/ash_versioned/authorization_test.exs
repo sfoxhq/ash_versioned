@@ -139,7 +139,9 @@ defmodule AshVersioned.AuthorizationTest do
     test "can't be called directly without a policy allowing them" do
       assert {:error, %Forbidden{}} =
                GuardedWidget
-               |> Ash.Changeset.for_create(:__ash_versioned_reinsert__, %{status: "forged"}, actor: @editor)
+               |> Ash.Changeset.for_create(:__ash_versioned_reinsert__, %{status: "forged"},
+                 actor: @editor
+               )
                |> Ash.create()
 
       assert {:error, %Forbidden{}} =

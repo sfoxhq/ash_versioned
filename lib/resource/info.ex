@@ -42,7 +42,8 @@ defmodule AshVersioned.Resource.Info do
   def versioning_identity(dsl_or_resource), do: versioning_entity(dsl_or_resource, Identity)
 
   @doc "The name of the identity attribute."
-  def versioning_identity_attribute(dsl_or_resource), do: versioning_identity(dsl_or_resource).name
+  def versioning_identity_attribute(dsl_or_resource),
+    do: versioning_identity(dsl_or_resource).name
 
   @doc """
   The `AshVersioned.Resource.Version` entity for this resource.
@@ -75,7 +76,8 @@ defmodule AshVersioned.Resource.Info do
   The name of the archived attribute. Raises if the resource isn't archivable — check
   `versioning_archivable?/1` first.
   """
-  def versioning_archived_attribute!(dsl_or_resource), do: versioning_archive(dsl_or_resource).attribute
+  def versioning_archived_attribute!(dsl_or_resource),
+    do: versioning_archive(dsl_or_resource).attribute
 
   @doc """
   Returns the list of all read actions that should be exempted from read filtering

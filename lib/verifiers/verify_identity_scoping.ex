@@ -31,7 +31,8 @@ defmodule AshVersioned.Verifiers.VerifyIdentityScoping do
         :ok
 
       [identity | _] ->
-        {:error, unsafe_identity_error(dsl_state, identity, identity_field, version_field, latest_field)}
+        {:error,
+         unsafe_identity_error(dsl_state, identity, identity_field, version_field, latest_field)}
     end
   end
 

@@ -49,10 +49,10 @@ defmodule AshVersioned.Resource.ManualIncrement do
   @impl ManualUpdate
   def update(changeset, _opts, context), do: increment(changeset, context)
 
-  # coveralls-ignore-start
-  #
   # This function is required for implementation of `destroy` actions, but is never called
   # because `soft?` deletions converts destroy actions into update actions.
+  #
+  # coveralls-ignore-start
   @doc false
   @impl ManualDestroy
   def destroy(changeset, _opts, context), do: increment(changeset, context)
@@ -87,7 +87,9 @@ defmodule AshVersioned.Resource.ManualIncrement do
 
     flip_result =
       resource
-      |> Ash.Query.filter(^ref(pk_field) == ^Map.fetch!(current, pk_field) and ^ref(latest_field) == true)
+      |> Ash.Query.filter(
+        ^ref(pk_field) == ^Map.fetch!(current, pk_field) and ^ref(latest_field) == true
+      )
       |> Ash.bulk_update(WireActions.mark_stale_action_name(), %{},
         strategy: :atomic,
         return_records?: true,

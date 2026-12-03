@@ -86,7 +86,8 @@ defmodule AshVersioned.Transformers.AddFields do
     end
   end
 
-  defp default(Identity), do: %Identity{name: :resource_id, define_attribute?: true, origin: :generated, type: :uuid_v7}
+  defp default(Identity),
+    do: %Identity{name: :resource_id, define_attribute?: true, origin: :generated, type: :uuid_v7}
 
   defp default(Version), do: %Version{name: :version_number, define_attribute?: true}
   defp default(Latest), do: %Latest{name: :latest_version, define_attribute?: true}
@@ -100,8 +101,11 @@ defmodule AshVersioned.Transformers.AddFields do
     end
   end
 
-  # coveralls-ignore-next-line # Exercised at compile time.
-  defp maybe_add_identity_attribute(dsl, %Identity{define_attribute?: false}, _source_prefix), do: {:ok, dsl}
+  # This resolves at compile time.
+  #
+  # coveralls-ignore-next-line
+  defp maybe_add_identity_attribute(dsl, %Identity{define_attribute?: false}, _source_prefix),
+    do: {:ok, dsl}
 
   defp maybe_add_identity_attribute(dsl, %Identity{} = identity, source_prefix) do
     Builder.add_new_attribute(dsl, identity.name, identity.type,
@@ -119,10 +123,15 @@ defmodule AshVersioned.Transformers.AddFields do
     |> Enum.reduce(dsl, &add_actor_field(&2, &1))
   end
 
-  # coveralls-ignore-next-line # Exercised at compile time.
+  # This resolves at compile time.
+  #
+  # coveralls-ignore-next-line
   defp identity_default_fn(%{origin: :accepted}), do: nil
   defp identity_default_fn(%{type: :uuid_v7}), do: &Ash.UUIDv7.generate/0
-  # coveralls-ignore-next-line # Exercised at compile time.
+
+  # This resolves at compile time.
+  #
+  # coveralls-ignore-next-line
   defp identity_default_fn(%{type: :uuid}), do: &Ash.UUID.generate/0
   defp identity_default_fn(_), do: nil
 
@@ -139,10 +148,13 @@ defmodule AshVersioned.Transformers.AddFields do
 
   defp maybe_add_archived_attribute(dsl, nil, _source_prefix), do: {:ok, dsl}
 
-  defp maybe_add_archived_attribute(dsl, %Archive{define_attribute?: false}, _source_prefix), do: {:ok, dsl}
+  defp maybe_add_archived_attribute(dsl, %Archive{define_attribute?: false}, _source_prefix),
+    do: {:ok, dsl}
 
   defp maybe_add_archived_attribute(dsl, %Archive{attribute: name, source: source}, source_prefix) do
-    # coveralls-ignore-next-line # Exercised at compile time.
+    # This resolves at compile time.
+    #
+    # coveralls-ignore-next-line
     Builder.add_new_attribute(dsl, name, :boolean,
       allow_nil?: false,
       writable?: false,
@@ -183,16 +195,23 @@ defmodule AshVersioned.Transformers.AddFields do
     |> Enum.any?(&(&1.name == name))
   end
 
-  defp resolve_source(attribute, source_prefix), do: resolve_source(attribute.name, attribute.source, source_prefix)
+  defp resolve_source(attribute, source_prefix),
+    do: resolve_source(attribute.name, attribute.source, source_prefix)
 
   defp resolve_source(_name, nil, nil), do: nil
-  # coveralls-ignore-start # Exercised at compile time.
+
+  # This resolves at compile time.
+  #
+  # coveralls-ignore-start
+  # sobelow_skip ["DOS.BinToAtom"]
   # credo:disable-for-next-line Credo.Check.Warning.UnsafeToAtom
   defp resolve_source(name, nil, source_prefix), do: :"#{source_prefix}#{name}"
   defp resolve_source(_name, source, _source_prefix), do: source
   # coveralls-ignore-stop
 
-  # coveralls-ignore-start # Exercised at compile time.
+  # This resolves at compile time.
+  #
+  # coveralls-ignore-start
   defp add_actor_field(dsl, %ReferenceActor{} = actor) do
     resolved_actor = %{actor | attribute_name: actor.name}
 
@@ -232,7 +251,8 @@ defmodule AshVersioned.Transformers.AddFields do
       actor
       | attribute_name: attribute_name,
         destination_attribute: Keyword.get(versioned_options, :destination_attribute, :id),
-        validate_destination_attribute?: Keyword.get(versioned_options, :validate_destination_attribute?, true)
+        validate_destination_attribute?:
+          Keyword.get(versioned_options, :validate_destination_attribute?, true)
     }
 
     relationship =
@@ -278,7 +298,9 @@ defmodule AshVersioned.Transformers.AddFields do
   defp same_actor?(%struct{name: name}, %struct{name: name}), do: true
   defp same_actor?(_, _), do: false
 
-  # coveralls-ignore-start # Exercised at compile time.
+  # This resolves at compile time.
+  #
+  # coveralls-ignore-start
   defp add_reference(dsl, %BelongsToActor{define_attribute?: false}), do: dsl
 
   defp add_reference(dsl, %BelongsToActor{destination_attribute: :id} = actor) do
@@ -296,7 +318,8 @@ defmodule AshVersioned.Transformers.AddFields do
     end
   end
 
-  defp add_reference(dsl, %BelongsToActor{} = actor), do: VersionedRelationship.ignore_reference(dsl, actor.name)
+  defp add_reference(dsl, %BelongsToActor{} = actor),
+    do: VersionedRelationship.ignore_reference(dsl, actor.name)
 
   # coveralls-ignore-stop
 
@@ -306,7 +329,9 @@ defmodule AshVersioned.Transformers.AddFields do
   # AshPostgres.
   defp add_postgres_identity_wheres(dsl, latest_field) do
     if Ash.DataLayer.data_layer(dsl) == AshPostgres.DataLayer do
-      # coveralls-ignore-start # Exercised with migration generation.
+      # This resolves at compile time.
+      #
+      # coveralls-ignore-start
 
       existing = Transformer.get_option(dsl, [:postgres], :identity_wheres_to_sql, [])
       latest_column = attribute_source(dsl, latest_field)
@@ -326,7 +351,9 @@ defmodule AshVersioned.Transformers.AddFields do
     end
   end
 
-  # coveralls-ignore-start # Exercised with migration generation.
+  # This resolves at compile time.
+  #
+  # coveralls-ignore-start
   defp attribute_source(dsl, name) do
     attribute =
       dsl

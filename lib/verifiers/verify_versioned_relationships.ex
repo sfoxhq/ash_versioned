@@ -58,7 +58,9 @@ defmodule AshVersioned.Verifiers.VerifyVersionedRelationships do
         unversioned_hop =
           dsl_state
           |> expand_through_path(path)
-          |> Enum.find(&(versioned_resource?(&1.destination) and not VersionedRelationship.versioned?(&1)))
+          |> Enum.find(
+            &(versioned_resource?(&1.destination) and not VersionedRelationship.versioned?(&1))
+          )
 
         verify_hop(unversioned_hop)
 
@@ -89,15 +91,17 @@ defmodule AshVersioned.Verifiers.VerifyVersionedRelationships do
           {List.last(nested_hops).destination, hops ++ nested_hops}
 
         _ ->
-          {relationship.destination, hops ++ [relationship]}
+          {relationship.destination, hops ++ List.wrap(relationship)}
       end
     end)
     |> elem(1)
   end
 
-  defp versioned_alternative(%{type: :many_to_many}), do: "Versioned `many_to_many` relationships are not supported."
+  defp versioned_alternative(%{type: :many_to_many}),
+    do: "Versioned `many_to_many` relationships are not supported."
 
-  defp versioned_alternative(%{type: type, name: name}), do: "Use `#{type}_versioned` for #{inspect(name)}."
+  defp versioned_alternative(%{type: type, name: name}),
+    do: "Use `#{type}_versioned` for #{inspect(name)}."
 
   defp versioned_resource?(resource), do: AshVersioned.Resource in Spark.extensions(resource)
 
