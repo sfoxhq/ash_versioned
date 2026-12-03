@@ -1,11 +1,15 @@
 # `ash_versioned` Changelog
 
-## NEXT
+## v0.3.0 / 2026-12-03
 
 ### Breaking Changes
 
 - Mark the internal actions as `public?: false` (introduced in Ash 3.20,
   ash-project/ash#2629). This raises the minimum supported Ash version.
+
+### Features
+
+Added support for [`usage_rules`](https://usage-rules.hexdocs.pm).
 
 ## v0.2.0 / 2026-10-13
 
