@@ -5,7 +5,7 @@
 defmodule AshVersioned.MixProject do
   use Mix.Project
 
-  @version "0.3.0"
+  @version "0.3.1"
 
   def project do
     [
@@ -115,7 +115,7 @@ defmodule AshVersioned.MixProject do
       {:ash_archival, "~> 2.0", optional: true},
       {:ash_postgres, "~> 2.0"},
       {:castore, "~> 1.0", optional: true},
-      {:credo, "~> 1.7", runtime: false},
+      {:credo, "~> 1.7", runtime: false, only: [:dev, :test]},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
       {:excoveralls, "~> 0.18", only: [:test]},
       {:ex_doc, "~> 0.29", only: [:dev, :test], runtime: false},

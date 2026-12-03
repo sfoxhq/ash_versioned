@@ -1,5 +1,10 @@
 # `ash_versioned` Changelog
 
+## v0.3.1 / 2026-12-03
+
+- Fix an incorrect specification of credo as a production dependency,
+  accidentally introduced in v0.3.0.
+
 ## v0.3.0 / 2026-12-03
 
 ### Breaking Changes
