@@ -139,6 +139,12 @@ defmodule AshVersioned.RelationshipsTest do
       assert AshVersioned.Resource.Info.versioning_history_action!(Task) == :all_versions
     end
 
+    test "reads through a public action so public relationships can use it" do
+      assert Ash.Resource.Info.action(Task, :__ash_versioned_read__).public?
+      refute Ash.Resource.Info.action(Task, :__ash_versioned_mark_stale__).public?
+      refute Ash.Resource.Info.action(Task, :__ash_versioned_reinsert__).public?
+    end
+
     test "loads only the latest version of each related record" do
       project = create_project()
       task = create_task(project, "design")

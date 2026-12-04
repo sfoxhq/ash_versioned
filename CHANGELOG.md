@@ -1,5 +1,10 @@
 # `ash_versioned` Changelog
 
+## v0.3.2 / 2026-12-04
+
+- The default read action _must_ remain `public?: true`. This was a bug that
+  breaks `ash_json_api` and most other public API calls.
+
 ## v0.3.1 / 2026-12-03
 
 - Fix an incorrect specification of credo as a production dependency,
