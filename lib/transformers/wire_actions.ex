@@ -125,9 +125,9 @@ defmodule AshVersioned.Transformers.WireActions do
     relationship_read_action =
       Transformer.build_entity!(Dsl, [:actions], :read,
         name: VersionedRelationship.read_action(),
-        # AI: Public because every versioned relationship reads through it, and a
-        # public relationship exposes its read action to callers such as
-        # AshJsonApi includes. Policies still apply.
+        # Public because every versioned relationship reads through it, and a public
+        # relationship exposes its read action to callers such as AshJsonApi includes.
+        # Policies still apply.
         public?: true,
         primary?: false
       )
